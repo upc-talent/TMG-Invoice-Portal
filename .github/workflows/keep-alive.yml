@@ -1,0 +1,23 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep Supabase Active
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            -X POST \
+            'https://zjmagytdjwerajxwmbtv.supabase.co/rest/v1/rpc/keep_alive' \
+            -H "apikey: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}" \
+            -H 'Content-Type: application/json' \
+            -d '{}'
